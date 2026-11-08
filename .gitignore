@@ -1,0 +1,37 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+
+# Local SQLite database & temporary upload staging
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.venv/
+__pycache__/
+.env

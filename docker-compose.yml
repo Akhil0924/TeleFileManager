@@ -1,0 +1,25 @@
+services:
+  teleupload:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: teleupload
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - DATABASE_PATH=/app/data/teleupload.db
+      - TEMP_UPLOAD_DIR=/app/data/tmp_uploads
+      - STATIC_DIR=/app/frontend/dist
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
